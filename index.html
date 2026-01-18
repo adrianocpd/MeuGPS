@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NavegaFácil - Seu GPS</title>
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS (DEVE estar no head) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Seu CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1 class="logo">NavegaFácil</h1>
+        
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">
+            <span class="theme-icon sun">☀️</span>
+            <span class="theme-icon moon">🌙</span>
+            <span class="toggle-slider"></span>
+        </button>
+        
+        <!-- Barra de busca -->
+        <form class="search-form" id="form-busca" role="search">
+            <label for="busca-endereco" class="sr-only">Digite um endereço</label>
+            <input 
+                type="search" 
+                id="busca-endereco" 
+                class="search-input"
+                placeholder="Para onde você quer ir?"
+                autocomplete="off"
+            >
+            <button type="submit" class="btn btn-search">Buscar</button>
+        </form>
+    </header>
+
+    <main class="app-main">
+        <!-- Área do Mapa -->
+        <section class="map-section" aria-label="Mapa de navegação">
+            <!-- O Leaflet renderiza AQUI - não coloque nada dentro! -->
+            <div id="mapa"></div>
+            
+            <!-- Controles flutuantes -->
+            <aside class="map-controls">
+                <button type="button" class="btn btn-control" id="btn-zoom-in" aria-label="Aumentar zoom">+</button>
+                <button type="button" class="btn btn-control" id="btn-zoom-out" aria-label="Diminuir zoom">−</button>
+                <button type="button" class="btn btn-control" id="btn-centralizar" aria-label="Minha localização">📍</button>
+            </aside>
+        </section>
+
+        <!-- Painel de Rota -->
+        <section class="route-panel" aria-label="Informações da rota">
+            <h2 class="panel-title">📍 Sua Rota</h2>
+            
+            <dl class="route-info">
+                <div class="route-info-item">
+                    <dt>Origem</dt>
+                    <dd id="info-origem">Sua localização</dd>
+                </div>
+                <div class="route-info-item">
+                    <dt>Destino</dt>
+                    <dd id="info-destino">--</dd>
+                </div>
+                <div class="route-info-item">
+                    <dt>Distância</dt>
+                    <dd id="info-distancia">-- km</dd>
+                </div>
+                <div class="route-info-item">
+                    <dt>Tempo</dt>
+                    <dd id="info-tempo">-- min</dd>
+                </div>
+            </dl>
+
+            <article class="instructions">
+                <h3 class="instructions-title">Instruções</h3>
+                <ol class="instructions-list" id="lista-instrucoes">
+                    <li>Digite um destino para começar</li>
+                </ol>
+            </article>
+        </section>
+
+        <!-- Favoritos -->
+        <section class="favorites-section" aria-label="Locais favoritos">
+            <h2 class="panel-title">⭐ Locais Favoritos</h2>
+            
+            <ul class="favorites-list" id="lista-favoritos">
+                <li class="favorite-item" data-endereco="Queimados, RJ">
+                    <span class="favorite-icon">🏠</span>
+                    <span class="favorite-name">Queimados</span>
+                    <div class="favorite-actions">
+                        <button type="button" class="btn btn-go">Ir</button>
+                        <button type="button" class="btn btn-remove">✕</button>
+                    </div>
+                </li>
+                <li class="favorite-item" data-endereco="Austin, Nova Iguaçu, RJ">
+                    <span class="favorite-icon">🏢</span>
+                    <span class="favorite-name">Austin</span>
+                    <div class="favorite-actions">
+                        <button type="button" class="btn btn-go">Ir</button>
+                        <button type="button" class="btn btn-remove">✕</button>
+                    </div>
+                </li>
+                <li class="favorite-item" data-endereco="Nova Iguaçu, RJ">
+                    <span class="favorite-icon">🌆</span>
+                    <span class="favorite-name">Nova Iguaçu</span>
+                    <div class="favorite-actions">
+                        <button type="button" class="btn btn-go">Ir</button>
+                        <button type="button" class="btn btn-remove">✕</button>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Histórico -->
+        <section class="history-section" aria-label="Histórico">
+            <h2 class="panel-title">🕐 Histórico</h2>
+            <ul class="history-list" id="lista-historico">
+                <li class="history-item">
+                    <span class="history-icon">📍</span>
+                    <span class="history-name">Nenhuma busca recente</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <nav>
+            <ul class="nav-list">
+                <li><a href="#" class="nav-link active"><span class="nav-icon">🗺️</span>Mapa</a></li>
+                <li><a href="#" class="nav-link"><span class="nav-icon">⭐</span>Favoritos</a></li>
+                <li><a href="#" class="nav-link"><span class="nav-icon">⚙️</span>Config</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Seu JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

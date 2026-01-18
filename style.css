@@ -1,0 +1,1367 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap');
+/* ========================================
+   🎨 NavegaFácil - CSS com Tema Dinâmico
+   ======================================== */
+
+/* ----- Reset Básico ----- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+/* ----- Variáveis de Tema ----- */
+
+/* ☀️ Tema Claro (Padrão - Dia) */
+:root {
+    --bg-primary: #f0f4f8;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e2e8f0;
+    --text-primary: #1a202c;
+    --text-secondary: #4a5568;
+    --accent: #3182ce;
+    --accent-hover: #2c5282;
+    --success: #38a169;
+    --success-hover: #2f855a;
+    --danger: #e53e3e;
+    --danger-hover: #c53030;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --border: #cbd5e0;
+}
+
+/* 🌙 Tema Escuro (Noite) */
+:root[data-theme="dark"] {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --accent: #58a6ff;
+    --accent-hover: #79b8ff;
+    --success: #3fb950;
+    --success-hover: #56d364;
+    --danger: #f85149;
+    --danger-hover: #ff7b72;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --border: #30363d;
+}
+
+/* ----- Estilos Globais ----- */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Classe para acessibilidade (esconde visualmente mas mantém para leitores de tela) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ========================================
+   📌 HEADER
+   ======================================== */
+.app-header {
+    background-color: var(--bg-secondary);
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 8px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background-color 0.5s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+}
+
+/* ----- Formulário de Busca ----- */
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+}
+
+/* ========================================
+   🔘 BOTÕES
+   ======================================== */
+.btn {
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-search {
+    background-color: var(--accent);
+    color: white;
+}
+
+.btn-search:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-go {
+    background-color: var(--success);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+.btn-go:hover {
+    background-color: var(--success-hover);
+}
+
+.btn-remove {
+    background-color: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+.btn-remove:hover {
+    background-color: var(--danger);
+    color: white;
+}
+
+.btn-control {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-control:hover {
+    background-color: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* ========================================
+   🗺️ ÁREA DO MAPA
+   ======================================== */
+.app-main {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.map-section {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.map-container {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+}
+
+.map-placeholder {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+/* ----- Controles do Mapa ----- */
+.map-controls {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* ========================================
+   📋 PAINEL DE ROTA
+   ======================================== */
+.route-panel,
+.favorites-section,
+.history-section {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: background-color 0.5s ease;
+}
+
+.panel-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+}
+
+/* ----- Informações da Rota ----- */
+.route-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.route-info-item {
+    background-color: var(--bg-tertiary);
+    padding: 0.75rem;
+    border-radius: 8px;
+}
+
+.route-info-item dt {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.route-info-item dd {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ----- Instruções ----- */
+.instructions {
+    margin-top: 1rem;
+}
+
+.instructions-title {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+.instructions-list {
+    padding-left: 1.25rem;
+}
+
+.instructions-list li {
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    border-bottom: 1px dashed var(--border);
+}
+
+/* ========================================
+   ⭐ FAVORITOS
+   ======================================== */
+.favorites-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.favorites-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.favorite-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: var(--bg-tertiary);
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+}
+
+.favorite-item:hover {
+    transform: translateX(5px);
+}
+
+.favorite-icon {
+    font-size: 1.5rem;
+}
+
+.favorite-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.favorite-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ========================================
+   🕐 HISTÓRICO
+   ======================================== */
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background-color: var(--bg-tertiary);
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.history-item:hover {
+    background-color: var(--border);
+}
+
+.history-icon {
+    font-size: 1.2rem;
+}
+
+.history-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.history-date {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   🦶 FOOTER
+   ======================================== */
+.app-footer {
+    background-color: var(--bg-secondary);
+    padding: 1rem;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 -2px 8px var(--shadow);
+    transition: background-color 0.5s ease;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent);
+}
+
+.nav-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Espaço para o footer fixo não cobrir conteúdo */
+.app-main {
+    padding-bottom: 5rem;
+}
+
+/* ========================================
+   📱 RESPONSIVIDADE
+   ======================================== */
+@media (min-width: 768px) {
+    .app-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .search-form {
+        max-width: 400px;
+    }
+
+    .map-container {
+        height: 400px;
+    }
+
+    .route-info {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .favorites-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .favorite-item {
+        flex: 1;
+        min-width: 250px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .app-main {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 1.5rem;
+    }
+
+    .map-section {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .map-container {
+        height: 500px;
+    }
+
+    .route-panel {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .favorites-section {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .history-section {
+        grid-column: 1 / 3;
+        grid-row: 3;
+    }
+}
+/* ========================================
+   🎬 ANIMAÇÕES E EFEITOS AVANÇADOS
+   ======================================== */
+
+/* ----- Animação de Loading do Mapa ----- */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ----- Loading Spinner para o Mapa ----- */
+.map-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.map-placeholder::before {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* ----- Entrada Suave dos Cards ----- */
+.route-panel {
+    animation: slideUp 0.5s ease-out;
+}
+
+.favorites-section {
+    animation: slideUp 0.5s ease-out 0.1s backwards;
+}
+
+.history-section {
+    animation: slideUp 0.5s ease-out 0.2s backwards;
+}
+
+/* ----- Efeito Glassmorphism no Header ----- */
+.app-header {
+    background: linear-gradient(
+        135deg,
+        rgba(var(--bg-secondary-rgb, 255, 255, 255), 0.9),
+        rgba(var(--bg-secondary-rgb, 255, 255, 255), 0.7)
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+:root[data-theme="dark"] .app-header {
+    background: linear-gradient(
+        135deg,
+        rgba(22, 27, 34, 0.9),
+        rgba(22, 27, 34, 0.7)
+    );
+}
+
+/* ----- Efeito Glow nos Botões ----- */
+.btn-search {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(88, 166, 255, 0.3);
+}
+
+.btn-search::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+}
+
+.btn-search:hover::after {
+    animation: shine 0.5s ease;
+}
+
+@keyframes shine {
+    from {
+        left: -50%;
+    }
+    to {
+        left: 150%;
+    }
+}
+
+/* ----- Hover Elevado nos Cards ----- */
+.route-panel,
+.favorites-section,
+.history-section {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.5s ease;
+}
+
+.route-panel:hover,
+.favorites-section:hover,
+.history-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+/* ----- Efeito Ripple nos Botões ----- */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ----- Animação do Ícone de Localização ----- */
+.btn-location {
+    position: relative;
+}
+
+@keyframes ping {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    75%, 100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.btn-location::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    opacity: 0;
+    z-index: -1;
+}
+
+.btn-location:hover::after {
+    animation: ping 1s ease-out infinite;
+}
+
+/* ----- Favoritos com Gradiente de Destaque ----- */
+.favorite-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.favorite-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--accent), var(--success));
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.favorite-item:hover::before {
+    transform: scaleY(1);
+}
+
+/* ----- Ícones Animados ----- */
+.favorite-icon,
+.history-icon {
+    transition: transform 0.3s ease;
+}
+
+.favorite-item:hover .favorite-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.history-item:hover .history-icon {
+    transform: scale(1.2);
+}
+
+/* ----- Input com Animação de Foco ----- */
+.search-input {
+    position: relative;
+}
+
+.search-form {
+    position: relative;
+}
+
+.search-form::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--success));
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.search-form:focus-within::after {
+    width: calc(100% - 100px);
+}
+
+/* ----- Controles do Mapa com Tooltip ----- */
+.btn-control {
+    position: relative;
+}
+
+.btn-control::before {
+    content: attr(aria-label);
+    position: absolute;
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.btn-control:hover::before {
+    opacity: 1;
+    visibility: visible;
+    right: 55px;
+}
+
+/* ----- Transição Suave de Tema (Dia/Noite) ----- */
+*,
+*::before,
+*::after {
+    transition: background-color 0.5s ease, 
+                border-color 0.5s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* ----- Efeito de Destaque nas Informações da Rota ----- */
+.route-info-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.route-info-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(88, 166, 255, 0.1),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.route-info-item:hover::after {
+    left: 100%;
+}
+
+/* ----- Logo Animada ----- */
+.logo {
+    background: linear-gradient(135deg, var(--accent), var(--success));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.logo::after {
+    content: '📍';
+    margin-left: 0.5rem;
+    animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-8px);
+    }
+    60% {
+        transform: translateY(-4px);
+    }
+}
+
+/* ----- Scrollbar Personalizada ----- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+/* ----- Estado de Loading nos Botões ----- */
+.btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.btn.loading::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 0.5rem;
+}
+
+/* ----- Notificação de Sucesso ----- */
+@keyframes success-pop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-message {
+    animation: success-pop 0.4s ease-out;
+}
+/* ========================================
+   🎨 PALETA DE CORES EXPANDIDA
+   ======================================== */
+
+/* ☀️ Tema Claro */
+:root {
+    /* Fundos */
+    --bg-primary: #f0f4f8;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e2e8f0;
+    
+    /* Textos */
+    --text-primary: #1a202c;
+    --text-secondary: #4a5568;
+    --text-muted: #a0aec0;
+    
+    /* Cores de Destaque */
+    --accent: #3182ce;
+    --accent-hover: #2c5282;
+    --accent-light: rgba(49, 130, 206, 0.1);
+    
+    /* Status */
+    --success: #38a169;
+    --success-hover: #2f855a;
+    --success-light: rgba(56, 161, 105, 0.1);
+    
+    --warning: #dd6b20;
+    --warning-hover: #c05621;
+    --warning-light: rgba(221, 107, 32, 0.1);
+    
+    --danger: #e53e3e;
+    --danger-hover: #c53030;
+    --danger-light: rgba(229, 62, 62, 0.1);
+    
+    --info: #00b5d8;
+    --info-hover: #00a3c4;
+    --info-light: rgba(0, 181, 216, 0.1);
+    
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-success: linear-gradient(135deg, #38a169 0%, #68d391 100%);
+    --gradient-sunset: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-ocean: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    
+    /* Outros */
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-lg: rgba(0, 0, 0, 0.15);
+    --border: #cbd5e0;
+    --overlay: rgba(0, 0, 0, 0.5);
+}
+
+/* 🌙 Tema Escuro */
+:root[data-theme="dark"] {
+    /* Fundos */
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    
+    /* Textos */
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --text-muted: #484f58;
+    
+    /* Cores de Destaque */
+    --accent: #58a6ff;
+    --accent-hover: #79b8ff;
+    --accent-light: rgba(88, 166, 255, 0.15);
+    
+    /* Status */
+    --success: #3fb950;
+    --success-hover: #56d364;
+    --success-light: rgba(63, 185, 80, 0.15);
+    
+    --warning: #d29922;
+    --warning-hover: #e3b341;
+    --warning-light: rgba(210, 153, 34, 0.15);
+    
+    --danger: #f85149;
+    --danger-hover: #ff7b72;
+    --danger-light: rgba(248, 81, 73, 0.15);
+    
+    --info: #39c5cf;
+    --info-hover: #56d4dd;
+    --info-light: rgba(57, 197, 207, 0.15);
+    
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-success: linear-gradient(135deg, #3fb950 0%, #56d364 100%);
+    --gradient-sunset: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-ocean: linear-gradient(135deg, #58a6ff 0%, #39c5cf 100%);
+    
+    /* Outros */
+    --shadow: rgba(0, 0, 0, 0.4);
+    --shadow-lg: rgba(0, 0, 0, 0.6);
+    --border: #30363d;
+    --overlay: rgba(0, 0, 0, 0.7);
+}
+
+/* ----- Aplicando Gradientes ----- */
+.btn-go {
+    background: var(--gradient-success);
+    border: none;
+}
+
+.btn-search {
+    background: var(--gradient-ocean);
+    border: none;
+}
+
+.panel-title {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ----- Cards com Borda Gradiente ----- */
+.favorite-item {
+    position: relative;
+    border: 2px solid transparent;
+    background: 
+        linear-gradient(var(--bg-tertiary), var(--bg-tertiary)) padding-box,
+        var(--gradient-primary) border-box;
+}
+
+.favorite-item:hover {
+    background: 
+        linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
+        var(--gradient-ocean) border-box;
+}
+
+@keyframes rotateSun {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(180deg); }
+}
+
+@keyframes rotateMoon {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-180deg); }
+}
+/* ========================================
+   📱 MELHORIAS MOBILE
+   ======================================== */
+
+/* ----- Touch Feedback ----- */
+@media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects em touch */
+    .btn:hover,
+    .favorite-item:hover,
+    .history-item:hover {
+        transform: none;
+    }
+    
+    /* Adiciona feedback de toque */
+    .btn:active {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    
+    .favorite-item:active,
+    .history-item:active {
+        transform: scale(0.98);
+        background-color: var(--accent-light);
+    }
+}
+
+/* ----- Área de Toque Maior ----- */
+@media (max-width: 768px) {
+    .btn {
+        min-height: 48px;
+        min-width: 48px;
+    }
+    
+    .search-input {
+        min-height: 50px;
+        font-size: 16px; /* Evita zoom no iOS */
+    }
+    
+    .nav-link {
+        padding: 0.75rem;
+        min-width: 60px;
+    }
+    
+    .btn-control {
+        width: 50px;
+        height: 50px;
+        font-size: 1.4rem;
+    }
+}
+
+/* ----- Pull to Refresh Visual ----- */
+.app-main {
+    overscroll-behavior-y: contain;
+}
+
+/* ----- Swipe Indicator nos Favoritos ----- */
+@media (max-width: 768px) {
+    .favorite-item {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .favorite-item::after {
+        content: '← Deslize';
+        position: absolute;
+        right: -80px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    
+    .favorite-item:active::after {
+        opacity: 1;
+        right: 10px;
+    }
+}
+
+/* ----- Bottom Sheet Style para Rota ----- */
+@media (max-width: 768px) {
+    .route-panel {
+        position: fixed;
+        bottom: 70px;
+        left: 0;
+        right: 0;
+        border-radius: 20px 20px 0 0;
+        max-height: 40vh;
+        overflow-y: auto;
+        transform: translateY(calc(100% - 80px));
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 50;
+    }
+    
+    .route-panel::before {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 4px;
+        background: var(--border);
+        border-radius: 2px;
+        margin: 0 auto 1rem;
+    }
+    
+    .route-panel:focus-within,
+    .route-panel.expanded {
+        transform: translateY(0);
+    }
+    
+    .route-panel .panel-title {
+        cursor: pointer;
+    }
+}
+
+/* ----- Mapa Fullscreen Mobile ----- */
+@media (max-width: 768px) {
+    .map-section {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        bottom: 70px;
+        border-radius: 0;
+        z-index: 1;
+    }
+    
+    .map-container {
+        height: 100%;
+        border-radius: 0;
+    }
+    
+    .app-main {
+        padding: 0;
+    }
+    
+    .favorites-section,
+    .history-section {
+        display: none; /* Esconde em mobile, mostra via menu */
+    }
+}
+
+/* ----- Animações Touch-Friendly ----- */
+@media (max-width: 768px) {
+    @keyframes tapPulse {
+        0% {
+            box-shadow: 0 0 0 0 var(--accent-light);
+        }
+        70% {
+            box-shadow: 0 0 0 15px transparent;
+        }
+        100% {
+            box-shadow: 0 0 0 0 transparent;
+        }
+    }
+    
+    .btn:active {
+        animation: tapPulse 0.4s ease-out;
+    }
+    
+    /* Header fixo mais compacto */
+    .app-header {
+        padding: 0.75rem 1rem;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    /* Footer navegação maior */
+    .app-footer {
+        padding: 0.5rem 1rem 1rem;
+    }
+    
+    .nav-icon {
+        font-size: 1.8rem;
+    }
+}
+/* ========================================
+   🎙️ CONTROLES DE VOZ DO GUIA
+   ======================================== */
+
+.voice-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    margin-top: 1rem;
+}
+
+.btn-voice {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.btn-voice:hover {
+    transform: scale(1.1);
+}
+
+.btn-voice.active {
+    animation: speaking 1s ease-in-out infinite;
+}
+
+@keyframes speaking {
+    0%, 100% {
+        box-shadow: 0 0 0 0 var(--accent-light);
+    }
+    50% {
+        box-shadow: 0 0 0 15px transparent;
+    }
+}
+
+/* Indicador de volume */
+.volume-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-tertiary);
+    appearance: none;
+    cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Label da voz */
+.voice-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+/* Instrução sendo falada */
+.instructions-list li {
+  padding: 12px 16px;
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.instructions-list li:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.instructions-list li.instrucao-ativa {
+  background-color: rgba(0, 123, 255, 0.15);
+  border-left-color: #007bff;
+  font-weight: 600;
+}
+
+/* Animação de "falando" */
+.instructions-list li.instrucao-ativa::before {
+  content: '🔊 ';
+}
+
+
+/* Remove o placeholder quando o mapa carregar */
+.map-container .map-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: #e9ecef;
+  color: #6c757d;
+  font-size: 1.2rem;
+}
+
+/* Esconde placeholder após mapa carregar */
+.map-container.mapa-carregado .map-placeholder {
+  display: none;
+}
+/* ========================================
+   🗺️ MAPA - CORREÇÃO ESSENCIAL
+   ======================================== */
+
+#mapa {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px;
+    z-index: 1;
+    background-color: #e2e8f0; /* Cor enquanto carrega */
+}
+
+/* Responsividade */
+@media (min-width: 768px) {
+    #mapa {
+        height: 400px;
+    }
+}
+
+@media (min-width: 1024px) {
+    #mapa {
+        height: 500px;
+    }
+}
+
+/* Remove conflito - se existir .map-container, remova ou comente */
+/*
+.map-container {
+    display: flex;  ← ISSO QUEBRA O LEAFLET
+}
+*/
